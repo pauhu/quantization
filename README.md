@@ -15,6 +15,23 @@ This repository is a base pack: the open method in [METHOD.md](METHOD.md), plus 
 
 [METHOD.md](METHOD.md) is a step-by-step method you can run with your own tools, with checkable acceptance criteria and what each check does and does not prove.
 
+## Utensils
+
+Empty templates and checks for the files the method names. Every check exits 0 on pass and 1 on fail with one reason line. The checks read the records; they do not measure a model or check its training data for contamination.
+
+- `question.md`: the task, memory limit in MB or GB, quality floor, device and runtime, dated.
+- `eval/heldout.tsv`: the held-out set, one row per example with its sha256 (header only).
+- `scripts/`: one measure script per method step (`scripts/TEMPLATE.md` is a note).
+- `results/scores.tsv`: one row per variant and baseline, all with the same set hash (header only).
+- `decision.md`: the chosen variant, the floor, the baseline comparison and the signer.
+- `runs.log`: one line per run with date, set hash, runtime version and result (header only).
+- `checks/check-question.sh`: fails a filled question with a bad memory limit, floor, device or date.
+- `checks/check-heldout.sh`: fails a held-out row with a bad hash, or a task type with fewer than 300 examples.
+- `checks/check-scores.sh`: fails a score row with a non-numeric value, or rows carrying different set hashes.
+- `checks/check-decision.sh`: fails a decision with a blank field, no accepted or rejected verdict, or a bad date.
+- `checks/check-runs-log.sh`: fails a run line with a bad date, a blank field, or no changed-setting flag.
+- `.github/workflows/checks.yml`: runs every script in `checks/` on push.
+
 ## The Pauhu Menu
 
 This repository is one item on [the Pauhu Menu](https://github.com/pauhu), which lists every Pauhu repository and the developer key terms in one place.
