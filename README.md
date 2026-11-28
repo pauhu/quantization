@@ -17,7 +17,7 @@ This repository is a base pack: the open method in [METHOD.md](METHOD.md), plus 
 
 ## Utensils
 
-Empty templates and checks for the files the method names. Every check exits 0 on pass and 1 on fail with one reason line. The checks read the records; they do not measure a model or check its training data for contamination.
+Empty templates and checks for the files the method names. Each check exits 0 when the records it reads are well formed and 1 otherwise. A check proves record format and links, not that the method is complete. The checks read the records; they do not measure a model or check its training data for contamination.
 
 - `question.md`: the task, memory limit in MB or GB, quality floor, device and runtime, dated.
 - `eval/heldout.tsv`: the held-out set, one row per example with its sha256 (header only).
